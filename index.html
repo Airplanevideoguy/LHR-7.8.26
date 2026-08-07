@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Airplane Video Guy – Heathrow Live Movements</title>
+
+<style>
+:root{
+  --red:#ed1c24;
+  --airnav-bg:#151d1b;
+  --white:#ffffff;
+  --line:rgba(255,255,255,.30);
+
+  /* Slimmer overall lower-third */
+  --overlay-height:110px;
+  --red-bar-height:28px;
+  --logo-width:138px;
+  --sponsor-width:255px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  background:transparent;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+  position:relative;
+}
+
+/* Whole graphic is locked to the literal bottom edge */
+.overlay{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:var(--overlay-height);
+
+  display:grid;
+  grid-template-columns:
+    var(--logo-width)
+    minmax(0,1fr)
+    var(--sponsor-width);
+
+  margin:0;
+  padding:0;
+  background:transparent;
+  color:var(--white);
+}
+
+/* LEFT LOGO BLOCK */
+.logo-panel{
+  width:100%;
+  height:var(--overlay-height);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  margin:0;
+  padding:8px 13px;
+
+  background:var(--airnav-bg);
+
+  border-top:1px solid var(--line);
+  border-right:1px solid var(--line);
+  border-bottom:0;
+
+  overflow:hidden;
+}
+
+.logo-panel img{
+  display:block;
+
+  width:auto;
+  height:auto;
+
+  max-width:80px;
+  max-height:88px;
+
+  margin:0;
+  padding:0;
+
+  object-fit:contain;
+}
+
+/* CENTRE */
+.main-panel{
+  min-width:0;
+  height:var(--overlay-height);
+
+  display:grid;
+  grid-template-rows:
+    var(--red-bar-height)
+    calc(var(--overlay-height) - var(--red-bar-height));
+
+  margin:0;
+  padding:0;
+
+  background:var(--airnav-bg);
+  overflow:hidden;
+}
+
+/* RED STRIP */
+.red-bar{
+  width:100%;
+  height:var(--red-bar-height);
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:12px;
+
+  margin:0;
+  padding:0 14px;
+
+  background:var(--red);
+  color:var(--white);
+
+  overflow:hidden;
+}
+
+.location-title{
+  min-width:0;
+
+  display:flex;
+  align-items:center;
+  gap:7px;
+
+  font-size:15px;
+  line-height:1;
+  font-weight:800;
+  letter-spacing:.1px;
+  white-space:nowrap;
+}
+
+.location-pin{
+  width:13px;
+  height:18px;
+  flex:0 0 auto;
+  fill:var(--white);
+}
+
+.socials{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+
+  gap:6px;
+
+  flex:0 0 auto;
+
+  font-size:10px;
+  line-height:1;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.social-icon{
+  display:block;
+  width:13px;
+  height:13px;
+  fill:var(--white);
+}
+
+.social-divider{
+  opacity:.8;
+}
+
+/*
+  AIRNAV VIEWPORT
+
+  The iframe itself is deliberately taller than the visible area.
+  The container clips it at exactly the bottom of the overlay.
+  This removes the spare dark strip beneath the visible AirNav data.
+*/
+.airnav-wrap{
+  position:relative;
+
+  width:100%;
+  height:calc(var(--overlay-height) - var(--red-bar-height));
+
+  margin:0;
+  padding:0;
+
+  overflow:hidden;
+  background:var(--airnav-bg);
+}
+
+.airnav-wrap iframe{
+  position:absolute;
+  top:0;
+  left:0;
+
+  display:block;
+
+  width:100%;
+  height:120px;
+
+  margin:0;
+  padding:0;
+  border:0;
+
+  background:var(--airnav-bg);
+}
+
+/* RIGHT SPONSOR BLOCK */
+.sponsor-panel{
+  width:100%;
+  height:var(--overlay-height);
+
+  margin:0;
+  padding:0;
+
+  background:var(--airnav-bg);
+
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+  border-bottom:0;
+
+  overflow:hidden;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+  <aside class="logo-panel">
+    <img src="logo.png" alt="Video Guy logo">
+  </aside>
+
+  <main class="main-panel">
+
+    <header class="red-bar">
+
+      <div class="location-title">
+        <svg class="location-pin" viewBox="0 0 24 32" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 8.7 12 20 12 20s12-11.3 12-20C24 5.37 18.63 0 12 0zm0 17.2A5.2 5.2 0 1 1 12 6.8a5.2 5.2 0 0 1 0 10.4z"/>
+        </svg>
+
+        <span>LONDON HEATHROW (LHR) &nbsp;|&nbsp; LIVE MOVEMENTS</span>
+      </div>
+
+      <div class="socials">
+
+        <svg class="social-icon" viewBox="0 0 24 24" aria-label="YouTube">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 16.8V7.2l8.3 4.8-8.3 4.8z"/>
+        </svg>
+
+        <svg class="social-icon" viewBox="0 0 24 24" aria-label="Facebook">
+          <path d="M14 8h3V4.2c-.5-.1-2.2-.2-4.1-.2C9 4 6.3 6.4 6.3 10.8V14H2v4.2h4.3V24h5.2v-5.8H16l.7-4.2h-5.2v-2.8C11.5 10 11.9 8 14 8z"/>
+        </svg>
+
+        <svg class="social-icon" viewBox="0 0 24 24" aria-label="Instagram">
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.8 6.2a1.05 1.05 0 1 1-1.05 1.05A1.05 1.05 0 0 1 17.8 6.2z"/>
+        </svg>
+
+        <span class="social-divider">|</span>
+        <span>@AirplaneVideoGuy</span>
+
+      </div>
+    </header>
+
+    <section class="airnav-wrap">
+      <iframe
+        src="https://www.airnavradar.com/live-widget/EGLL?type=news&arrivals&departures=true&runways=27L,27R,09L,09R&showIcao=true&timing=6&metar=true&metarWind=true"
+        frameborder="0"
+        scrolling="no"
+        marginheight="0"
+        marginwidth="0"
+        allowtransparency="true">
+      </iframe>
+    </section>
+
+  </main>
+
+  <aside class="sponsor-panel" aria-label="Sponsor area"></aside>
+
+</div>
+</body>
+</html>
